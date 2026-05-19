@@ -1,0 +1,18 @@
+# Scraped data outputs and Vector Database
+gate_data.json
+scraped_gate_data.json
+chatbot_docs.json
+chroma_db/
+
+# Python environment artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+.env
+
+# Temporary patch files
+*.tmp
