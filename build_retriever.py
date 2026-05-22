@@ -19,7 +19,7 @@ def build_vector_store(json_path, db_path="./chroma_db"):
     # We delete the collection if it exists so we can run this script multiple times cleanly
     try:
         client.delete_collection(name="gate_knowledge")
-    except ValueError:
+    except Exception:
         pass
         
     collection = client.create_collection(name="gate_knowledge")
@@ -65,7 +65,7 @@ def build_vector_store(json_path, db_path="./chroma_db"):
     print(f"Adding chunks to the vector store...")
     print("(Note: This may take a minute on the first run as it downloads the embedding model)")
     
-    collection.add(
+
     collection.add(
         documents=documents,
         metadatas=metadatas,
@@ -87,7 +87,7 @@ def build_vector_store(json_path, db_path="./chroma_db"):
     if results['documents'] and results['documents']:
         for i, doc in enumerate(results['documents']):
             meta = results['metadatas'][i]
-            print(f"\nResult {i+1}: {meta['title']} ({meta['url']})")
+            print(f"\nResult {i+1}: {meta}")
             print(f"Snippet: {doc[:150]}...")
     else:
         print("No results found during the test.")
